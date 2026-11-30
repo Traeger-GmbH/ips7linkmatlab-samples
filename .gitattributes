@@ -1,0 +1,3 @@
+# The scripts are UTF-8 text; Git normalizes their line endings.
+*.m text
+*.md text

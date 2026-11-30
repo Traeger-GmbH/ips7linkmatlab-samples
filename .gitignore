@@ -1,0 +1,9 @@
+# MATLAB: autosave files, data files and the cache of the code analyzer
+*.asv
+*.mat
+*.m~
+slprj/
+
+# Temporary files, for example of the editors
+~$*
+*.tmp
