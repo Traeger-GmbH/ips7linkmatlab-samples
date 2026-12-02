@@ -7,3 +7,6 @@ slprj/
 # Temporary files, for example of the editors
 ~$*
 *.tmp
+
+# The export of the sample DataAcquisition
+DataAcquisition.csv

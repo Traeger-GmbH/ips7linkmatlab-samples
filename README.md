@@ -52,4 +52,5 @@ matlab -batch "addpath('C:\Tools\IPS7LnkNet.Advanced.MatLab'); cd('C:\Src\ips7li
  * **License**: set up the license of the toolbox and query the license in use.
 
 ### Scenarios
+ * **DataAcquisition**: read values cyclically with a timer, collect them with time stamps in a timetable, plot them and export them to a CSV file.
  * **Temperature**: read the temperature from the PLC once per second and plot it.
