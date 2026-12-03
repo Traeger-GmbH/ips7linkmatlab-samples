@@ -23,17 +23,17 @@ connection.TransmitTimeout = 5000;
 connection.UseBreakDetection = true;
 connection.BreakDetectionTimeout = 5000;
 
-% 4. Connect
-try
-    connection.Open();
-catch ex
-    fprintf('The PLC is not reachable: %s\n', errorText(ex));
-    return;
-end
+% 4. Events
+% The connection raises an event for each change of its state; see the sample Events.
 
+% 5. Connect
+% Open prepares the connection, Connect establishes it. Without Connect, the first access
+% establishes the connection.
+connection.Open();
+connection.Connect();
 fprintf('State: %s\n', char(connection.State));
 
-% 5. Access and connection break
+% 6. Access and connection break
 % If an access fails because the connection broke, the next access connects again.
 for reading = 1:10
     try

@@ -49,7 +49,7 @@ matlab -batch "addpath('C:\Tools\IPS7LnkNet.Advanced.MatLab'); cd('C:\Src\ips7li
  * **Events**: be notified when the state of a connection changes, using the events of the connection.
  * **Exceptions**: handle the errors of the toolbox with try/catch.
  * **HelloWorld**: write a message to the PLC and read it back.
- * **License**: set up the license of the toolbox and query the license in use.
+ * **License**: set up the license of the toolbox, query the license in use and check the license when the script starts.
 
 ### Scenarios
  * **DataAcquisition**: read values cyclically with a timer, collect them with time stamps in a timetable, plot them and export them to a CSV file.

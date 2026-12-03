@@ -19,24 +19,11 @@ for index = 1:numel(markers)
     markers{index} = PlcByte(sprintf('MB %d', index - 1));
 end
 
-% The toolbox packs the values into as few telegrams as the PDU size allows. The first access
-% connects to the PLC, so it also fails if the PLC is not reachable.
-try
-    values = connection.ReadValues(markers);
-catch ex
-    fprintf('Access failed: %s\n', errorText(ex));
-    connection.Close();
-    return;
-end
-
+% The toolbox packs the values into as few telegrams as the PDU size allows.
+values = connection.ReadValues(markers);
 fprintf('MB 0 = %d, MB 99 = %d\n', values{1}, values{100});
 
-% 2. Arrays
-% An array value reads consecutive values of one type, here five INT values from MW 10 on.
-words = PlcInt16Array('MW 10', 5);
-disp(words.GetValue(connection));
-
-% 3. Missing data area
+% 2. Missing data area
 word = PlcInt16('MW 0');
 doubleWord = PlcInt32('MD 4');
 

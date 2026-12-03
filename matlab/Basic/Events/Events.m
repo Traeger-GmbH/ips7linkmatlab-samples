@@ -26,16 +26,10 @@ end
 
 % 2. Change the state
 % Open opens the connection, the first access (or Connect) establishes the connection to the
-% PLC, and Close closes it.
-try
-    connection.Open();
-    value = connection.ReadByte('MB 0');
-    fprintf('MB 0 = %d\n', value);
-catch ex
-    % If the PLC is not reachable, the connection raises Disconnected.
-    fprintf('Access failed: %s\n', errorText(ex));
-end
-
+% PLC, and Close closes it. If the PLC is not reachable, the connection raises Disconnected.
+connection.Open();
+value = connection.ReadByte('MB 0');
+fprintf('MB 0 = %d\n', value);
 connection.Close();
 
 % 3. Remove listeners
@@ -44,14 +38,4 @@ cellfun(@delete, listeners);
 
 function handleEvent(source, eventData)
 fprintf('%s (State: %s)\n', eventData.EventName, char(source.State));
-end
-
-function text = errorText(ex)
-% Returns the message of an error; for an error of the .NET assembly the message of its
-% .NET exception.
-if isa(ex, 'NET.NetException')
-    text = char(ex.ExceptionObject.Message);
-else
-    text = ex.message;
-end
 end

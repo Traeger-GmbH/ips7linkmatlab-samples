@@ -20,7 +20,7 @@ disp(device.Type);
 device1 = SimaticDevice(IPDeviceEndPoint(address), SimaticDeviceType.Logo);
 disp(device1.Type);
 
-device2 = SimaticDevice(IPDeviceEndPoint(address), SimaticDeviceType.S7200);
+device2 = SimaticDevice(IPDeviceEndPoint(address), SimaticDeviceType.S7300_400);
 disp(device2.Type);
 
 device3 = SimaticDevice(IPDeviceEndPoint(address), SimaticDeviceType.S71200);
@@ -35,11 +35,15 @@ device5 = SimaticDevice(IPDeviceEndPoint(address));
 device5.Type = SimaticDeviceType.S71500;
 disp(device5.Type);
 
+device6 = SimaticDevice(IPDeviceEndPoint(address), SimaticDeviceType.S71500);
+device6.Type = SimaticDeviceType.S7300_400;
+disp(device6.Type);
+
 % Rack and slot of the CPU are part of the end point; an S7-300 usually has rack 0 and slot 2.
-device6 = SimaticDevice(IPDeviceEndPoint(address, 0, 2), SimaticDeviceType.S7300_400);
-fprintf('Rack %d, slot %d\n', device6.EndPoint.Rack, device6.EndPoint.Slot);
+device7 = SimaticDevice(IPDeviceEndPoint(address, 0, 2), SimaticDeviceType.S7300_400);
+fprintf('Rack %d, slot %d\n', device7.EndPoint.Rack, device7.EndPoint.Slot);
 
 % The channel type selects how the connection operates on the device, for example as an
 % operator panel or as a programming device.
-device6.ChannelType = SimaticChannelType.ProgrammerDevice;
-disp(device6.ChannelType);
+device7.ChannelType = SimaticChannelType.ProgrammerDevice;
+disp(device7.ChannelType);

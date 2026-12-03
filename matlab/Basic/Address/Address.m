@@ -24,14 +24,9 @@ fprintf('Operand %s, number %d, byte %d, bit %d\n', char(address1.OperandType), 
 % Every function of the toolbox which accepts a PlcAddress also accepts the address as text, for
 % example connection.ReadBoolean('DB100.DBX 1.0'). This is the most comfortable way, especially
 % for those used to the address format of the PLC.
-texts = {'DB100.DBX 1.0', 'E 1.0'};
 
-% The text is interpreted with some flexibility: case and blanks do not matter. The following
-% text refers to the same data area as the first one above.
-flexibleText = ' dB 100  . Db 1    . 0  ';
+% The text is interpreted with some flexibility: case and blanks do not matter, so
+% ' dB 100  . Db 1    . 0  ' refers to the same data area as 'DB100.DBX 1.0' and ' E x 1 . 0 ' to
+% the same as 'E 1.0'.
 
 % The text can use the Siemens notation (E for input) or the IEC notation (I for input).
-notations = {'E 1.0', 'I 1.0'};
-
-fprintf('''%s'' is the same as ''%s''.\n', texts{1}, flexibleText);
-fprintf('%s and %s refer to the same input; %s is also an input.\n', notations{1}, notations{2}, texts{2});
